@@ -3,11 +3,11 @@
  * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
-// Settings and the notification panel once saved the per-app choices under /org/orbylis/notifications/, where this
+// Settings and the notification panel once saved the per-app choices under /com/oculusdesktop/notifications/, where this
 // server never looked. What a person chose there is moved to where the server reads.
 namespace Notifications.Migration {
     private const string SCHEMA = "org.orbylis.notifications.applications";
-    private const string OLD_PATH = "/org/orbylis/notifications/applications/%s/";
+    private const string OLD_PATH = "/com/oculusdesktop/notifications/applications/%s/";
 
     // parent_path is the path of org.orbylis.notifications. The old values are the later choice, so they win; they are
     // cleared once moved, which makes a second run do nothing.
