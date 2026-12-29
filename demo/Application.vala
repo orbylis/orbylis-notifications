@@ -23,7 +23,7 @@
 public class Application : Gtk.Application {
     public Application () {
         Object (
-            application_id: "com.oculusdesktop.notifications.demo",
+            application_id: "org.orbylis.notifications.demo",
             flags: ApplicationFlags.FLAGS_NONE
         );
     }

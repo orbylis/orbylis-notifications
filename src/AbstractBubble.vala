@@ -46,13 +46,13 @@ public class Notifications.AbstractBubble : Gtk.Window {
     private uint timeout_id;
 
     private double current_swipe_progress = 1.0;
-    private OculusDesktop.Shell? desktop_shell;
-    private OculusDesktop.SurfaceExtras? surface_extras;
+    private OrbylisDesktop.Shell? desktop_shell;
+    private OrbylisDesktop.SurfaceExtras? surface_extras;
 
     static construct {
-        var transparency_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.desktop.wingpanel", true);
+        var transparency_schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.desktop.wingpanel", true);
         if (transparency_schema != null && transparency_schema.has_key ("use-transparency")) {
-            transparency_settings = new Settings ("io.elementary.desktop.wingpanel");
+            transparency_settings = new Settings ("org.orbylis.desktop.wingpanel");
         }
     }
 
@@ -215,8 +215,8 @@ public class Notifications.AbstractBubble : Gtk.Window {
     }
 
     public void registry_handle_global (Wl.Registry wl_registry, uint32 name, string @interface, uint32 version) {
-        if (@interface == "oculus_desktop_shell_v1" && version >= 2) {
-            desktop_shell = wl_registry.bind<OculusDesktop.Shell> (name, ref OculusDesktop.Shell.iface, 2);
+        if (@interface == "orbylis_desktop_shell_v1" && version >= 2) {
+            desktop_shell = wl_registry.bind<OrbylisDesktop.Shell> (name, ref OrbylisDesktop.Shell.iface, 2);
             unowned var surface = get_surface ();
             if (surface is Gdk.Wayland.Surface) {
                 unowned var wl_surface = ((Gdk.Wayland.Surface) surface).get_wl_surface ();

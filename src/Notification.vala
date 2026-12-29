@@ -157,7 +157,7 @@ public class Notifications.Notification : Object {
             return new ThemedIcon (app_icon);
         }
 
-        return new ThemedIcon ("com.oculusdesktop.notifications");
+        return new ThemedIcon ("org.orbylis.notifications");
     }
 
     /**

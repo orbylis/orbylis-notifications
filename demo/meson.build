@@ -1,5 +1,5 @@
 executable(
-    'com.oculusdesktop.notifications.demo',
+    'org.orbylis.notifications.demo',
     'Application.vala',
     'MainWindow.vala',
     dependencies : [
@@ -16,6 +16,6 @@ applications_dir = join_paths(
 )
 
 install_data(
-    'com.oculusdesktop.notifications.demo.desktop',
+    'org.orbylis.notifications.demo.desktop',
     install_dir: applications_dir
 )

@@ -1,5 +1,5 @@
 project(
-    'com.oculusdesktop.notifications', 'vala', 'c',
+    'org.orbylis.notifications', 'vala', 'c',
     version: '27.0',
     meson_version : '>= 0.57'
 )
@@ -42,7 +42,7 @@ executable(
         dependency('gtk4-wayland'),
         dependency ('libadwaita-1'),
         dependency('wayland-client'),
-        oculus_desktop_shell_dep
+        orbylis_desktop_shell_dep
     ],
     install : true
 )

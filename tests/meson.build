@@ -3,7 +3,7 @@ src = meson.project_source_root() / 'src'
 
 test_schemas = custom_target(
     'test-panel-schema',
-    input: 'schemas' / 'io.elementary.desktop.wingpanel.gschema.xml',
+    input: 'schemas' / 'org.orbylis.desktop.wingpanel.gschema.xml',
     output: 'gschemas.compiled',
     command: [find_program('glib-compile-schemas'), '--targetdir=@OUTDIR@', meson.current_source_dir() / 'schemas'],
     build_by_default: false,
@@ -36,7 +36,7 @@ server_test = executable(
         dependency('gtk4-wayland'),
         dependency('libadwaita-1'),
         dependency('wayland-client'),
-        oculus_desktop_shell_dep
+        orbylis_desktop_shell_dep
     ],
     build_by_default: false,
 )

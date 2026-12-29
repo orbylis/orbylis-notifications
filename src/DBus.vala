@@ -74,7 +74,7 @@ public class Notifications.Server : Object {
         out string version,
         out string spec_version
     ) throws DBusError, IOError {
-        name = "com.oculusdesktop.notifications";
+        name = "org.orbylis.notifications";
         vendor = "elementaryOS";
         version = "0.1";
         spec_version = "1.3";
@@ -165,7 +165,7 @@ public class Notifications.Server : Object {
 
             if (!Application.settings.get_boolean ("do-not-disturb") || notification.priority == GLib.NotificationPriority.URGENT) {
                 var app_settings = new Settings.with_path (
-                    "io.elementary.notifications.applications",
+                    "org.orbylis.notifications.applications",
                     Application.settings.path.concat ("applications", "/", notification.app_id, "/")
                 );
 

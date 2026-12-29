@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 /* The notification server driven over a GTestDBus bus of the test's own, as apps drive it, with its bubbles read back
@@ -145,7 +145,7 @@ private void server_down (void* fixture) {
 
     var settings = Notifications.Application.settings;
     settings.reset ("do-not-disturb");
-    var app = new Settings.with_path ("io.elementary.notifications.applications",
+    var app = new Settings.with_path ("org.orbylis.notifications.applications",
         settings.path + "applications/gala-other/");
     app.reset ("remember");
     app.reset ("bubbles");
@@ -164,7 +164,7 @@ private void test_server_information () {
     assert_true ("actions" in capabilities);
 
     var info = call ("GetServerInformation", null);
-    assert_cmpstr (info.get_child_value (0).get_string (), CompareOperator.EQ, "com.oculusdesktop.notifications");
+    assert_cmpstr (info.get_child_value (0).get_string (), CompareOperator.EQ, "org.orbylis.notifications");
     assert_cmpstr (info.get_child_value (3).get_string (), CompareOperator.EQ, "1.3");
 }
 
@@ -294,7 +294,7 @@ private void test_dismiss_button () {
 }
 
 private void test_expiry () {
-    var settings = new Settings.with_path ("io.elementary.notifications.applications",
+    var settings = new Settings.with_path ("org.orbylis.notifications.applications",
         Notifications.Application.settings.path + "applications/gala-other/");
 
     settings.set_boolean ("remember", true);
@@ -327,7 +327,7 @@ private void test_quiet () {
     assert_nonnull (window_with ("Fire"));
     settings.set_boolean ("do-not-disturb", false);
 
-    var app = new Settings.with_path ("io.elementary.notifications.applications",
+    var app = new Settings.with_path ("org.orbylis.notifications.applications",
         settings.path + "applications/gala-other/");
     app.set_boolean ("bubbles", false);
     notify ("No bubbles for this app");

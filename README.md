@@ -1,5 +1,5 @@
 # Notifications
-A Gtk notification server for Oculus Desktop.
+A Gtk notification server for Orbylis Desktop.
 
 Based on upstream work by elementary, Inc. ([elementary/notifications](https://github.com/elementary/notifications)).
 
@@ -19,7 +19,7 @@ Run `meson build` to configure the build environment. Change to the build direct
     cd build
     ninja
 
-To install, use `ninja install`, then execute with `com.oculusdesktop.notifications`
+To install, use `ninja install`, then execute with `org.orbylis.notifications`
 
     ninja install
-    com.oculusdesktop.notifications
+    org.orbylis.notifications

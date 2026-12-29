@@ -1,9 +1,9 @@
 // Choices saved at the old path move to where the server reads them. Run with settings kept in memory.
-const string SCHEMA = "io.elementary.notifications.applications";
+const string SCHEMA = "org.orbylis.notifications.applications";
 
 int main () {
-    var parent = new Settings ("io.elementary.notifications").path;
-    var old = new Settings.with_path (SCHEMA, "/com/oculusdesktop/notifications/applications/org.example.App/");
+    var parent = new Settings ("org.orbylis.notifications").path;
+    var old = new Settings.with_path (SCHEMA, "/org/orbylis/notifications/applications/org.example.App/");
     var current = new Settings.with_path (SCHEMA, parent + "applications/org.example.App/");
     var untouched = new Settings.with_path (SCHEMA, parent + "applications/org.example.Other/");
     old.set_boolean ("bubbles", false);

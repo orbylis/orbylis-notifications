@@ -19,11 +19,11 @@
 */
 
 public class Notifications.Application : Gtk.Application {
-    public static Settings settings = new Settings ("io.elementary.notifications");
+    public static Settings settings = new Settings ("org.orbylis.notifications");
 
     public Application () {
         Object (
-            application_id: "com.oculusdesktop.notifications",
+            application_id: "org.orbylis.notifications",
             flags: ApplicationFlags.IS_SERVICE | ApplicationFlags.ALLOW_REPLACEMENT
         );
     }
